@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Reveal</title></head>
+<body>
+  <!-- Test page: a field that exists only after a click (hover card, Phase 7). Fake data only. -->
+  <main>
+    <h1>New order</h1>
+    <button type="button" data-testid="add-so" onclick="document.getElementById('dlg').hidden = false">Add sales order</button>
+    <div id="dlg" role="dialog" aria-label="Sales order" hidden>
+      <label>Search Sales Order: <input data-testid="so-search"></label>
+    </div>
+  </main>
+</body>
+</html>

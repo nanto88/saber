@@ -1,0 +1,46 @@
+# Build and test output
+node_modules/
+dist/
+test-results/
+playwright-report/
+.vitest/
+coverage/
+reports/
+
+# Release builds and Chrome Web Store assets
+releases/
+*.zip
+store/
+
+# Local tool and OS files
+.claude/
+.DS_Store
+
+# Secrets: environment files, keys, certificates, credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.crx
+.npmrc
+credentials*.json
+secrets*.json
+service-account*.json
+
+# Data exported from Saber, which can hold values typed or shown in real apps (personal data)
+*.flow.json
+*-results.csv
+*-log.csv
+*-log.json
+*-steps.webm
+*-chronophotograph*.png
+!promo/saber-demo-chronophotograph.png
+smart-recorder-spike-log.json
+# Datasets loaded into runs
+*.csv
+datasets/

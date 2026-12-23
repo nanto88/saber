@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Single-page-app fixture modelled on YouTube: a link changes the URL with pushState at once,
+     then swaps the content 600 ms later. Clicks on the menu during that time do nothing. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>SPA fixture</title></head>
+<body>
+<div id="app"></div>
+<script>
+  const app = document.getElementById("app");
+  function header(drawerOpen) {
+    return `<header><button aria-label="Guide" id="guide">☰</button>
+      ${drawerOpen ? '<nav aria-label="Drawer"><a href="#" id="shorts" onclick="go(event, \'/shorts\')">Shorts</a></nav>' : ""}</header>`;
+  }
+  function render(path) {
+    const body = path.endsWith("/channel")
+      ? "<h1>Channel</h1><p>videos</p>"
+      : path.endsWith("/shorts")
+        ? "<h1>Shorts page</h1>"
+        : '<h1>Home</h1><a href="#" id="to-channel" onclick="go(event, \'/channel\')">Earth channel</a>';
+    app.innerHTML = header(false) + `<main>${body}</main>`;
+    document.getElementById("guide").onclick = () => {
+      app.querySelector("header").outerHTML = header(true);
+      document.getElementById("guide").onclick = null;
+    };
+  }
+  function go(e, to) {
+    e.preventDefault();
+    history.pushState({}, "", `/spa.html?v=${to.slice(1)}`);
+    app.querySelector("main").innerHTML = "<p>Loading…</p>";
+    // Like YouTube: while the next view loads, the old header ignores clicks (the menu stays shut).
+    document.getElementById("guide").onclick = null;
+    setTimeout(() => render(to), 600);
+  }
+  render("/");
+</script>
+</body>
+</html>

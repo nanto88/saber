@@ -1,0 +1,156 @@
+# Changelog
+
+Schema policy: the flow JSON `$schema` changes only on breaking changes, and every change adds a step to `migrate()` in `src/flow/validate.ts`. The extension version follows semver. A minor version adds features, and a patch fixes bugs.
+
+## 1.1.0 (2026-12-17)
+
+- **Version in the panel.** The header shows the installed version (for example `v1.1.0`) next to the Saber name, read from the manifest.
+- **Saber logo opens the website.** The name and logo in the panel header link to saber.kantongstudio.com.
+- **Run log filters.** An open run log has **Level** (All, Passed, Failed, Skipped) and **Step** (step type) filters, with "N of M lines".
+- **One capture annotation option.** **Highlight element** and **Show selector** are now a single checkbox, **Highlight element + selector**.
+- **Name fields only when asked.** The flow bar, the chosen-steps bar and the recording bar no longer keep a name field on screen. A **✎** button opens it in place. In the flow bar it swaps the flow list for a name field (Enter or clicking elsewhere saves, Esc cancels); in the other two, leaving it closed uses the default name.
+
+## 1.0.0 (2026-12-10)
+
+- **Store build.** `npm run package` builds without source maps (`--release`), and packaging fails if any bundle still has one, or if the manifest name, short name or description is over the Chrome Web Store limit (75, 12, 132 characters).
+- **Date expressions in dataset cells.** A cell such as `{{today+7d}}` or `{{endOfMonth|DD/MM/YYYY}}` becomes the date when its row runs, in the extension and in the exported Playwright script. Any other `{{…}}` text in a cell stays as written. The results CSV shows the resolved date.
+- **Dataset paste hint.** The paste box shows a CSV and a JSON example and says that line 1 holds the column names, used in steps as `{{customer}}`.
+- **"⧉ Open canvas".** The side-panel button "⧉ Stack in canvas" is renamed "⧉ Open canvas".
+- **Chronophotograph export.** **Capture each step → Chronophotograph (one .png)** saves every step capture of a run as one annotated image (grid in step order, title band with totals, failed steps framed in red). Frames keep their full captured resolution (sharper JPEG source in this mode); only runs past Chrome's canvas limit are scaled down.
+- **Chronophotograph by group.** A second option splits the image into labelled sections, one per group (name, frame and pass/fail counts; red band when a step in it failed). Both chronophotograph options are marked ★ in the option list.
+- **Download location shown.** Exports now save through `chrome.downloads` (new `downloads` permission). Each export shows the full saved path with **Show in folder**; **Settings → Downloads** shows the folder, an optional subfolder, and "Ask where to save each file".
+- **Flow canvas (Phase 7).** **⤢** in the panel header (or <kbd>⌘/Ctrl</kbd><kbd>⇧</kbd><kbd>F</kbd>) opens the flow in a tab next to the page: steps as nodes, groups as frames, laid out in run order.
+  - Drag a step or a group to reorder it or move it into or out of a group; a spot that breaks the group rules shows a red mark and the reason. Shift-drag box-selects, <kbd>⌘G</kbd> groups, <kbd>Alt</kbd><kbd>←</kbd>/<kbd>→</kbd> moves, <kbd>⌘Z</kbd> undoes.
+  - Drag a saved flow from the palette to stack it (same variable check as ⧉ Stack).
+  - Click a fill / type / date / select step to edit its value; a `{{variable}}` value edits the variable's default for every step that uses it (sensitive variables excluded).
+  - The panel and the canvas save to the same flow; a save based on an old version is refused and reloaded instead of overwriting.
+  - Read-only while recording into the same flow. **▶ Run** returns to the page tab. **Back to panel** or <kbd>Esc</kbd> closes the tab.
+  - Each top-level group is a row, rows go down the page; numbers are highlighted in yellow. Clicking a group lists its steps on the right.
+  - Click a saved flow in the sidebar to open it. Drop one away from the line to keep it in **Not connected** (not saved) until you drag what you need into the line.
+  - **Not connected** lists the dropped flow's groups and steps; drag the whole flow, one group or one step into the line. Every edit can be undone.
+  - The panel's **⧉ Stack ▾** menu is now **⧉ Stack in canvas**: stacking is done in the canvas.
+  - The flow open in the canvas stays in its sidebar, highlighted in yellow; it cannot be dragged.
+- **Group panels:** click a group's header to light it in yellow and outline every element its steps use in the page (click again to stop). After any run (▶ Run or ▶ Run group), each group that ran shows **✓ Passed** (green) or **✕ Failed** (red).
+- **Link hover is always on:** the "Link hover: steps ↔ page" checkbox is gone; it is off only while recording, running or picking. Hovering a step card, or an element in the page, outlines it in the same yellow style as a lit group.
+  - Drag a step, group or card to the trash at the bottom to delete it. Search (<kbd>/</kbd>) finds groups, selectors and values.
+- **Copy / paste flow JSON.** **Export ▾ → Copy flow JSON** copies the flow to the clipboard (same text as the .json file: sensitive values and personal data left out). **Import ▾ → Paste flow JSON** takes one flow or a list of flows, then shows the usual import review for each.
+- **Variable edits are always saved.** On Variables & data, a default is saved while you type (no need to leave the field), quick edits in a row all keep, and unticking 🔒 sensitive now saves (before, the variable stayed sensitive). In the canvas inspector, editing the value and then a variable without leaving the inspector keeps both (before, the second edit was lost).
+- **Hover card:** when you are on the step's page but its element is not shown yet, the card says so and offers **Run step N** for the earlier step that likely shows it, instead of "Not on this page".
+- **Checkpoint: Don't ask again for this run.** The checkpoint has a checkbox; with it ticked, **Continue all** lets the later checkpoints of the run (all CSV rows) pass without asking. It lasts one run, Skip is off while it is ticked, and **Ask again** in the run box turns it off.
+- **Drag a step in a long flow:** holding the pointer near the top (below the run box) or bottom edge of the panel scrolls it, faster closer to the edge, so a step can be dropped far from where it started.
+- **Step groups, flow / group variables and stacking (Phase 6).**
+  - Groups and subgroups (2 levels at most) in the Steps tab, with Group selected, collapse, Skip, ⏸, ▶ Run group, ▶ From here and a ⋯ menu (record into, rename, move, make subgroup, save as flow, ungroup, delete with confirmation).
+  - **⤓ Save group & continue** while recording; passwords and personal data typed in a group become that group's variables (kept values move with them).
+  - Variables have a scope: the flow or one top-level group. The same name in two groups is not a conflict. Variables & data lists each scope and moves variables between them.
+  - **⧉ Stack ▾** copies saved flows or groups into this flow or a new one, after a variable check (link, separate, conflict with Rename, sensitive, kept values, origin, sites), with Undo for 30 s.
+  - Run selection (all, from a group, only a group, skipped groups); logs and errors carry the group path; the log CSV has a `group` column.
+  - JSON keeps `groups` and `step.group` (no `$schema` change: older builds drop the groups and still run the steps). Playwright export writes nested `test.step`, and import reads them back into groups (a third level is flattened, with a note).
+  - **Import several files at once** (JSON or Playwright): each is reviewed in turn (Import, Skip this file, Stop importing), then **Stack into a new flow** opens the stack dialog with the imported flows ticked.
+  - New `flow/groups.ts`. Tests: `tests/unit/groups.test.ts` (35), `tests/e2e/groups.spec.ts` (10).
+- **+ Add group and panel controls.** **+ Add group** at the top of the Steps tab adds an empty group panel; its name is edited in place in the panel header. Each panel has its own ⌖ Pick to add step and + Add step (the step goes at the end of that group). Empty groups now stay until deleted (before, a group disappeared with its last step); they are shown after the steps. The bottom group-name / Group selected bar is gone: choosing step numbers shows a Group selected bar at the top. A redraw no longer cancels a drag in progress. Empty groups are listed in every step's ⇄ menu (they were missing at first). New `addGroup`, `groupEnd`, `emptyGroups` in `flow/groups.ts`; `pick:start` takes `groupId`. Tests: `groups.test.ts` (35), `groups.spec.ts` (10).
+- **Group panels: move steps into groups.** Each step has **⇄** (move to any group, take out of its group, or a new group) and a **⠿** handle to drag it onto a group panel or before another step. A block moves whole from its first step; a step that uses a group variable stays in its group's scope. **Collapse all / Expand all** at the top. New `moveStepTo` in `flow/groups.ts`. Tests: `groups.test.ts` (2 more), `groups.spec.ts`.
+- **Fixed: "Duplicate script ID 'main_…'" when allowing a site.** The panel's grant and Chrome's permission event registered the same scripts at the same time; registrations now run one at a time, and one already made counts as done. Test: `site-access.spec.ts` (b).
+- **⚡ Auto group.** One button groups the ungrouped steps: a group per stage (ends after a Save / Submit / Approve / Login / Next click or a page change), a subgroup per form section (from the `data-testid` or stable id in the step's CSS selector); modals, leave-the-field clicks and checkpoints join the right section; blocks stay whole; existing groups are kept. **Undo auto group** stays until **Keep**. On a 53-step billing form it reproduced a hand-made grouping section for section. New `flow/auto-group.ts`. Tests: `tests/unit/auto-group.test.ts` (3), `groups.spec.ts`.
+- **Hover a step card to see its element.** The element is outlined in the page (scrolled into view if needed) while the pointer is on the card. Not on this page: the card says where the step runs and offers **Open page**. The checkbox is now **Link hover: steps ↔ page** and covers both directions. New `step:hover` panel command. Test: `groups.spec.ts`.
+- **Find step on hover.** With a flow open, hovering a page element that a step uses outlines it (like Pick on page) and scrolls the panel to that step, opening its group. Several steps on one element: "Steps 1, 2" and **Next ›**. Works in iframes and shadow roots; off while recording, running or picking; a checkbox on the Steps tab turns it off. New `content/hover-find.ts`. Test: `groups.spec.ts`.
+- **Errors in the panel have a ✕** to close them.
+- **Fixed: a run could get stuck.** **Test this step** during a run hid the live run, so the panel showed "Last run: interrupted" with no Stop while ▶ Run said "A run is already in progress". Test step now keeps a live run. ▶ Run during a run (shown as **↻ Run again**) stops it and starts the flow from step 1. Stop after the extension's worker restarted no longer fails; it clears the run. Test: `groups.spec.ts`.
+
+- **New name and logo: Saber (smart browser recorder).** The extension, toolbar button, panel header and messages say "Saber"; the toolbar and `chrome://extensions` show the new sword-and-cursor logo (`src/icons/`, 16–128 px). Flows, storage and settings are unchanged, so existing flows keep working.
+- **Passwords and personal data: named after the field, and kept if you confirm.**
+  - Before: variables were named `password4`, `sensitive5` …, and what you typed was never kept, so every run asked for it.
+  - Now the variable is named after the field (`{{password}}`, `{{email}}`, `{{nik}}`). When recording stops, the panel asks whether to keep each typed value. Kept values are encrypted on this computer (AES-GCM, non-extractable key), used only by that flow's runs, and never exported, logged or shown. **Forget** and **Keep typed value** are on Variables & data.
+  - New `flow/var-name.ts`, `background/secrets.ts`. Tests: `tests/unit/var-name.test.ts`, `tests/e2e/sites.spec.ts`, `tests/e2e/phase5.spec.ts` (P5-13).
+- **Run a flow on another site, and edit its site.**
+  - Before: "This flow may only run on …; the target tab is …" with no fix in sight (the list was only in Settings), and `{{origin}}` was always the tab's site.
+  - The run box now says which site would be used and offers **Allow on … too** and **Edit sites**.
+  - New **Site** section at the top of Variables & data: `origin` (empty = the open tab's site, or a fixed site) and the flow's sites, editable. Settings uses the same editor.
+  - A flow that starts with a navigate can be started from any tab. Every navigate is checked against the flow's sites and the production denylist when it runs.
+  - Exported Playwright specs use the fixed site when one is set.
+- **Values for this run.** Variables the run needs (passwords and personal data from the recording, which are never stored) are asked for in the run box with password fields, instead of only an "Undefined variables" error. The error now says where to type them.
+  - Test: `tests/e2e/sites.spec.ts`.
+- **Simpler toolbar; debugging in every run.**
+  - Removed the **Debug ⏸** and **Dry run** buttons. Breakpoints, **Pause**, **Step ▸** and **Continue** work in every run. **Pause before every step** is off by default and can be switched during a run, like **Highlight target** and **Speed**.
+  - The ○/● circle on step cards is now **⏸ Pause here** inside the card, with a ⏸ badge on the card.
+  - **Export ▾** and **Import ▾** menus, each with Flow JSON and Playwright test.
+  - **Import Playwright tests** (`.spec.ts` / `.js`, codegen or our own export). The file is read, never run; skipped lines are listed in the import review. New `flow/playwright-import.ts`.
+  - **Delete flow** (and the Logs tab's Delete) now confirm inside the panel. `window.confirm` was replaced.
+- **Page URL per step.** Cards show the page a step runs on; after a run, "ran on /a → /b". Recorded steps store `page`. Run log entries store `url` / `urlAfter`, also in the Logs tab and its CSV.
+- **Self-heal.** The fallback-selector notice now says **Self-healed**, with the time it took. The main selector gets a head start (1.5 s) and the other selectors get extra time (3 s) after the step timeout; both are in **Settings → Self-heal**.
+  - Tests: `tests/e2e/panel-tools.spec.ts`, `tests/unit/playwright-import.test.ts`.
+- **Run logs are kept after closing the panel or Chrome, with a Logs tab.**
+  - Before: a run was saved only when it ended as done or stopped. A run left on a failure, or cut off by closing Chrome, was lost, and there was no screen to read saved runs.
+  - The log is now saved while the run goes: at most once a second, and at once on a failure, pause or end.
+  - New **Logs** tab: past runs (this flow or all flows) with status, time, duration and step counts. Each opens to its full log, its error ("Failed at Step N") and results, with **Export log (.csv / .json)** and **Delete**. **Delete all logs** clears them.
+  - Runs cut off mid-way show as **interrupted**; a run still going shows as **live**.
+  - The **Steps** tab shows the flow's **Last run** with **View log** when no run is going.
+  - Test: `tests/e2e/run-logs.spec.ts`.
+- **Fix: panel stuck on "No target tab" and Record disabled.**
+  - The target tab and the active recording lived only in service-worker memory. Chrome stops an idle worker after about 30 s, so both were lost.
+  - The target was also set only when a page loaded, so a tab opened before the extension was (re)loaded was never found.
+  - Now:
+    - the target and recording are restored from session storage
+    - the panel finds the active web tab on open, on focus, on **Find tab** and on Record/Run, and re-injects the scripts when needed
+    - Record and **+ New** are no longer disabled, and they say what to do when no tab can be used
+  - `host_permissions` now lists localhost and 127.0.0.1, which re-injection needs. No new sites.
+  - Regression test: `tests/e2e/target-recovery.spec.ts`.
+- **Site access without the Settings detour.**
+  - On a site that is not allowed yet, the panel names it and offers **Allow on this site** and **Allow on all sites**.
+  - **Settings → Site access → Allow on all sites** turns access on or off for every site.
+  - `optional_host_permissions` now also lists `http://*/*`. Nothing extra is granted at install.
+  - Permissions granted from `chrome://extensions` are picked up too.
+  - Test: `tests/e2e/site-access.spec.ts`.
+- **Run speed.**
+  - The run box has **Speed**: Fast (no pause, default), Normal (0.5 s), Slow (1.5 s), Very slow (3 s) or Custom (0 to 60000 ms). The pause comes after each step.
+  - Changing the speed during a run applies at once. Pause and Stop end a pause at once.
+  - The choice is remembered in this browser.
+  - Test: `tests/e2e/speed.spec.ts`.
+- **Step evidence: images or video of every step.**
+  - The run box has **Capture each step** (Off, Images (.zip), Video (.webm), Images + video), plus **Highlight element** and **Show selector**.
+  - Each capture is annotated in the page and gets a caption bar: step, status, time, and selector or error.
+  - Password and sensitive fields are blurred.
+  - Downloads are offered when the run ends or stops on a failure. Images are in memory only.
+  - Needs the optional `<all_urls>` permission (Chrome's rule for screenshots), requested when capture is turned on.
+  - Adds a store-only ZIP writer (no dependency).
+  - Tests: `capture.spec.ts`, `zip.test.ts`.
+- **Fix: a navigate step failed after 30 s with "page did not become ready" (seen on YouTube).**
+  - The cause: the site was allowed, but the extension's scripts were not registered for it. They had only been added once to the open tab. Reloading the page left nothing to answer, and the run waited 30 s.
+  - Now:
+    - the runner adds the scripts itself when a loaded page does not answer
+    - at start-up the extension re-registers every site the user has allowed, including sites allowed in `chrome://extensions`
+    - the error says why: still loading, no access, or no answer
+  - Confirmed on YouTube: turning the new behaviour off reproduces the 30.4 s failure; with it on, the flow passes.
+  - Test: `site-access.spec.ts`.
+- **Fix: the panel's flow list could empty itself about 2 s after opening.**
+  - Its first read waited for the admin policy storage and then overwrote newer data. This hid the steps and run controls during a run.
+- **Failures are easy to find and fix.**
+  - Errors, the run log, the inspector and the pick prompt say "Step 6 · fill · Memo = {{memo}}" instead of internal ids.
+  - "Element not found" lists each selector and how many elements it found.
+  - The failed step is outlined, opened and scrolled into view, with fixes on the card: pick again, retry, skip, and insert a wait before the step.
+  - Retry runs an inserted wait first.
+  - A variable named `origin`, `i` or `row` is marked as built in and ignored.
+  - Test: `spa-settle.spec.ts`.
+- **Design:** screen 04 shows the single Steps tab, the run box and the failed-step card, and all screens use step numbers.
+- **No separate Run tab.**
+  - Running stays on the **Steps** tab. A run panel at the top holds the status, the controls (Step, Continue, Pause, Skip, Retry, Stop), the inspector, errors with repair, and dataset results. It stays visible while you scroll.
+  - The run log is under a collapsible **Run log**, and step cards show each step's result as before.
+- **Waits for single-page apps (found replaying a YouTube search flow).**
+  - The cause: the run clicked the menu while YouTube was still swapping to the new page, so the next step failed.
+  - After a step that changes the URL (page load or single-page-app route change), the runner now waits until the page stops changing: no elements added or removed for 0.5 s, at most 8 s, and it never fails the step.
+  - New step type `waitForPage` (`urlIncludes`, `quietMs`, `timeoutMs`). It exports to Playwright as `waitForURL` + `waitForLoadState("networkidle")`.
+  - Step cards have **+ Wait (ms) before** and **+ Wait for page before**, which insert right before that step and are disabled when the step before is already that wait.
+  - Tests: `tests/e2e/spa-settle.spec.ts` (fixture `tests/fixtures/pages/spa.html`), plus unit tests for the validator and the export.
+
+## 0.1.0 (2026-11-26)
+
+- **Phase 1:** selector engine with ranked candidates, a random-id detector library (Pixel, React, framework and generic hashes), scope chains, a resolver with fallback, and JSON (de)serialisation.
+- **Phase 2:**
+  - Recorder with coalescing: fill, selectOption including portals, setDate, check, and press.
+  - Automatic GraphQL waits, with mutations required.
+  - Checkpoints before destructive clicks.
+  - Runner with replay, fallback drift, pause-on-failure and debug playback (step, continue, breakpoints, inspector, test one step).
+  - JSON import with review, and export without sensitive values.
+- **Phase 3:** strategy chips, "Why?" explanations, scope editing, highlight, pick-on-page (set, add, repair), drift promote, stability probe with learned rules, and per-site allow, deny and pattern settings.
+- **Phase 4:** variables with sensitive masking, prompts, CSV/JSON datasets with forEachRow and error policies, once-per-batch checkpoints, date expressions, a results CSV, and if/repeat.
+- **Phase 5:** Playwright export, iframe and open shadow-root support, an upload step, a production denylist (local plus managed policy), run-log retention, packaging and docs.
+- **Phase 0 (spike)** is kept: `spike.html` and `tests/spike`.

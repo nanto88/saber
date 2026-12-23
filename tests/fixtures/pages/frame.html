@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Inner frame</title></head>
+<body>
+  <label>Frame name <input placeholder="Frame name" data-testid="frame-name"></label>
+  <button data-testid="frame-save">Frame save</button>
+  <p data-testid="frame-result">frame: -</p>
+  <script>
+    document.querySelector("button").addEventListener("click", () => {
+      document.querySelector('[data-testid="frame-result"]').textContent = "frame: " + document.querySelector("input").value;
+    });
+  </script>
+</body>
+</html>

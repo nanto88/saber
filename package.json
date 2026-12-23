@@ -1,0 +1,30 @@
+{
+  "name": "smart-recorder",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome MV3 browser-action recorder with stable selector engine (Phase 0 spike)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:spike": "node scripts/build.mjs && playwright test",
+    "check": "npm run typecheck && npm run test:unit && npm run test:coverage && npm run test:spike",
+    "test:coverage": "vitest run --coverage --coverage.include='src/selector/**' --coverage.reporter=text-summary --coverage.thresholds.statements=90 --coverage.thresholds.lines=90",
+    "package": "node scripts/build.mjs --release && node scripts/package.mjs",
+    "audit": "npm audit --omit=dev --audit-level=moderate",
+    "test:e2e": "playwright test tests/e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.60.0",
+    "@types/chrome": "0.3.7",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "26.6.6",
+    "@vitest/coverage-v8": "5.1.1",
+    "esbuild": "0.28.2",
+    "jsdom": "31.0.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.1"
+  }
+}

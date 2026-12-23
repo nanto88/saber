@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Saber flow canvas (Phase 7). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saber canvas</title>
+    <link rel="icon" href="icons/icon-32.png" />
+    <link rel="stylesheet" href="canvas.css" />
+  </head>
+  <body>
+    <header class="ctool">
+      <img src="icons/icon-48.png" alt="" width="20" height="20" />
+      <h1 id="cv-title" class="title">Saber canvas</h1>
+      <button id="cv-run" class="btn primary" type="button" data-testid="cv-run">▶ Run</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button id="cv-group" class="btn" type="button" data-testid="cv-group-selected" title="Group the selected steps (⌘G / Ctrl+G)" disabled>Group (0)</button>
+      <button id="cv-undo" class="btn" type="button" data-testid="cv-undo" title="Undo (⌘Z / Ctrl+Z)" disabled>↶ Undo</button>
+      <button id="cv-redo" class="btn" type="button" data-testid="cv-redo" title="Redo (⇧⌘Z / Ctrl+Shift+Z)" disabled>↷ Redo</button>
+      <button id="cv-collapse-all" class="btn" type="button" data-testid="cv-collapse-all">Collapse all</button>
+      <span class="grow"></span>
+      <label class="search" for="cv-search">
+        <span class="sr-only">Search the flow</span>
+        <input id="cv-search" type="search" data-testid="cv-search" placeholder="Search group, selector or value  ( / )" autocomplete="off" spellcheck="false" />
+        <span id="cv-search-count" class="count" data-testid="cv-search-count" aria-live="polite"></span>
+      </label>
+      <span id="cv-sync" class="sync" data-testid="cv-sync" aria-live="polite"></span>
+      <span class="sep" aria-hidden="true"></span>
+      <button id="cv-full" class="btn ghost" type="button" title="Hide the window frame (Esc leaves it)">⛶ Fullscreen</button>
+      <button id="cv-back" class="btn" type="button" data-testid="cv-back" title="Close the canvas tab and go back to the page and the side panel (Esc)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" /></svg>
+        Back to panel
+      </button>
+    </header>
+    <div id="cv-bars" class="bars"></div>
+    <main class="cmain">
+      <aside class="side" aria-labelledby="pal-h">
+        <h2 id="pal-h">Saved flows · click to open, drag to stack</h2>
+        <div id="palette"></div>
+        <p class="hint">Drop on the line to stack it (a copy, after the variable check). Drop away from the line to keep it in "Not connected", where its groups and steps can be dragged in one by one. Every edit can be undone (⌘Z).</p>
+      </aside>
+      <div id="vp" class="viewport" tabindex="0" role="application" aria-label="Flow canvas. Arrow keys pan. Enter selects a step or group; Alt+Left or Alt+Right moves it.">
+        <div id="world" class="world">
+          <svg id="edges" class="edges" width="1" height="1" aria-hidden="true"></svg>
+          <div id="layer"></div>
+          <div id="caret" class="caret" aria-hidden="true"></div>
+          <div id="cv-why" class="why" data-testid="cv-why" aria-hidden="true"></div>
+        </div>
+        <div id="marquee" class="marquee" aria-hidden="true"></div>
+        <div class="zoom">
+          <button id="cv-zoom-out" class="btn ghost icon" type="button" aria-label="Zoom out">−</button>
+          <span id="cv-zoom-level">100%</span>
+          <button id="cv-zoom-in" class="btn ghost icon" type="button" aria-label="Zoom in">+</button>
+          <button id="cv-fit" class="btn ghost" type="button" data-testid="cv-fit">Fit</button>
+        </div>
+        <div id="cv-trash" class="trash" data-testid="cv-trash" hidden aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.5 6.5v5M9.5 6.5v5" /></svg>
+          <span>Drop here to delete</span>
+        </div>
+        <div id="toast" class="toast" data-testid="cv-toast"></div>
+      </div>
+      <aside id="insp" class="side right insp" aria-label="Inspector" data-testid="cv-inspector"></aside>
+    </main>
+    <div id="cv-modal" class="modal" hidden></div>
+    <div id="cv-live" class="sr-only" aria-live="polite"></div>
+    <script type="module" src="canvas.js"></script>
+  </body>
+</html>

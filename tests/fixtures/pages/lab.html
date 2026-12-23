@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Smart Recorder lab</title></head>
+<body>
+  <!-- Test page for Phase 5 (iframes, shadow DOM, upload, PII masking). Fake data only. -->
+  <main id="app">
+    <h1>Lab</h1>
+    <section aria-label="Frame area"><iframe id="frame" src="frame.html" title="Inner frame" width="400" height="120"></iframe></section>
+    <section aria-label="Shadow area"><note-widget data-testid="note-widget"></note-widget></section>
+    <section aria-label="Upload area">
+      <label for="contract">Contract file</label>
+      <input id="contract" type="file" data-testid="contract-file">
+      <p data-testid="upload-status">no file</p>
+    </section>
+    <form aria-label="Personal data" onsubmit="return false">
+      <label>NIK <input name="nik" data-testid="nik-input"></label>
+      <label>Email <input name="email" data-testid="email-input"></label>
+      <label>Phone <input name="phone" data-testid="phone-input"></label>
+      <label>Card <input name="card" data-testid="card-input"></label>
+      <label>Password <input name="password" type="password" data-testid="password-input"></label>
+      <label>Plain note <input name="plain" data-testid="plain-input"></label>
+    </form>
+    <p data-testid="shadow-result">shadow: -</p>
+  </main>
+  <script>
+    customElements.define("note-widget", class extends HTMLElement {
+      connectedCallback() {
+        const root = this.attachShadow({ mode: "open" });
+        root.innerHTML = '<label for="n">Shadow note</label><input id="n" placeholder="Shadow note" data-testid="shadow-note"><button data-testid="shadow-apply">Shadow apply</button>';
+        root.querySelector("button").addEventListener("click", () => {
+          document.querySelector('[data-testid="shadow-result"]').textContent = "shadow: " + root.querySelector("input").value;
+        });
+      }
+    });
+    document.getElementById("contract").addEventListener("change", (e) => {
+      document.querySelector('[data-testid="upload-status"]').textContent = "file: " + (e.target.files[0] ? e.target.files[0].name : "none");
+    });
+  </script>
+</body>
+</html>

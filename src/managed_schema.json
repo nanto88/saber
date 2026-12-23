@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "prodDenylist": {
+      "title": "Production hosts where Saber runs are blocked",
+      "description": "Hostnames, optionally with a *. prefix for subdomains. Users cannot remove these.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

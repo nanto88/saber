@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Recorder spike</title>
+    <link rel="stylesheet" href="spike.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Smart Recorder</strong> <span class="tag">Phase 0 spike</span>
+      <div id="target" data-testid="sr-target">No target tab</div>
+    </header>
+
+    <section class="row">
+      <button id="record" data-testid="sr-record" type="button">● Record</button>
+      <button id="stop" data-testid="sr-stop" type="button" disabled>■ Stop</button>
+      <button id="clear" data-testid="sr-clear" type="button">Clear</button>
+      <button id="export" data-testid="sr-export" type="button">Export log</button>
+    </section>
+
+    <details>
+      <summary>Replay probes</summary>
+      <form id="probe-fill" class="probe">
+        <label>fill · data-testid <input name="testid" value="memo-input" /></label>
+        <label>value <input name="value" value="Created by Smart Recorder" /></label>
+        <button type="submit" data-testid="sr-probe-fill">Run A</button>
+      </form>
+      <form id="probe-select" class="probe">
+        <label>selectOption · placeholder <input name="placeholder" value="Select apps" /></label>
+        <label>typed <input name="typed" value="" /></label>
+        <label>option text <input name="option" value="Jurnal" /></label>
+        <button type="submit" data-testid="sr-probe-select">Run B</button>
+      </form>
+      <form id="probe-date" class="probe">
+        <label>date · data-testid <input name="testid" value="order-date-input" /></label>
+        <label>value (blank = inspect only) <input name="value" value="" /></label>
+        <button type="submit" data-testid="sr-probe-date">Run C</button>
+      </form>
+      <pre id="probe-out" data-testid="sr-probe-out"></pre>
+    </details>
+
+    <h2>Raw log <span id="count" data-testid="sr-count">0</span></h2>
+    <ol id="log" data-testid="sr-log"></ol>
+    <script type="module" src="spike.js"></script>
+  </body>
+</html>
